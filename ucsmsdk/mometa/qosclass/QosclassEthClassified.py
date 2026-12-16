@@ -12,6 +12,28 @@ class QosclassEthClassifiedConsts:
     COS_ANY = "any"
     DROP_DROP = "drop"
     DROP_NO_DROP = "no-drop"
+    DSCP_0 = "0"
+    DSCP_10 = "10"
+    DSCP_12 = "12"
+    DSCP_14 = "14"
+    DSCP_16 = "16"
+    DSCP_18 = "18"
+    DSCP_20 = "20"
+    DSCP_22 = "22"
+    DSCP_24 = "24"
+    DSCP_26 = "26"
+    DSCP_28 = "28"
+    DSCP_30 = "30"
+    DSCP_32 = "32"
+    DSCP_34 = "34"
+    DSCP_36 = "36"
+    DSCP_38 = "38"
+    DSCP_40 = "40"
+    DSCP_46 = "46"
+    DSCP_48 = "48"
+    DSCP_56 = "56"
+    DSCP_8 = "8"
+    DSCP_NOT_APPLICABLE = "not-applicable"
     FC_COS_CONFLICT_FALSE = "false"
     FC_COS_CONFLICT_NO = "no"
     FC_COS_CONFLICT_TRUE = "true"
@@ -38,7 +60,7 @@ class QosclassEthClassified(ManagedObject):
     consts = QosclassEthClassifiedConsts()
     naming_props = set(['priority'])
 
-    mo_meta = MoMeta("QosclassEthClassified", "qosclassEthClassified", "class-[priority]", VersionMeta.Version101e, "InputOutput", 0x1fff, [], ["admin", "ext-lan-qos", "ext-san-qos", "ls-network", "ls-network-policy", "ls-qos-policy"], ['qosclassDefinition'], ['faultInst'], ["Get", "Set"])
+    mo_meta = MoMeta("QosclassEthClassified", "qosclassEthClassified", "class-[priority]", VersionMeta.Version101e, "InputOutput", 0x3fff, [], ["admin", "ext-lan-qos", "ext-san-qos", "ls-network", "ls-network-policy", "ls-qos-policy"], ['qosclassDefinition'], ['faultInst'], ["Get", "Set"])
 
     prop_meta = {
         "admin_state": MoPropertyMeta("admin_state", "adminState", "string", VersionMeta.Version101e, MoPropertyMeta.READ_WRITE, 0x2, None, None, None, ["disabled", "enabled"], []),
@@ -47,15 +69,16 @@ class QosclassEthClassified(ManagedObject):
         "cos": MoPropertyMeta("cos", "cos", "string", VersionMeta.Version101e, MoPropertyMeta.READ_WRITE, 0x8, None, None, None, ["any"], ["0-6", "255-255"]),
         "dn": MoPropertyMeta("dn", "dn", "string", VersionMeta.Version101e, MoPropertyMeta.READ_ONLY, 0x10, 0, 256, None, [], []),
         "drop": MoPropertyMeta("drop", "drop", "string", VersionMeta.Version101e, MoPropertyMeta.READ_WRITE, 0x20, None, None, None, ["drop", "no-drop"], []),
+        "dscp": MoPropertyMeta("dscp", "dscp", "string", VersionMeta.Version603a, MoPropertyMeta.READ_WRITE, 0x40, None, None, None, ["0", "10", "12", "14", "16", "18", "20", "22", "24", "26", "28", "30", "32", "34", "36", "38", "40", "46", "48", "56", "8", "not-applicable"], []),
         "fc_cos_conflict": MoPropertyMeta("fc_cos_conflict", "fcCosConflict", "string", VersionMeta.Version433a, MoPropertyMeta.READ_ONLY, None, None, None, None, ["false", "no", "true", "yes"], []),
-        "mtu": MoPropertyMeta("mtu", "mtu", "string", VersionMeta.Version101e, MoPropertyMeta.READ_WRITE, 0x40, None, None, None, ["fc", "normal"], ["1500-9216"]),
-        "multicast_optimize": MoPropertyMeta("multicast_optimize", "multicastOptimize", "string", VersionMeta.Version101e, MoPropertyMeta.READ_WRITE, 0x80, None, None, None, ["false", "no", "true", "yes"], []),
-        "name": MoPropertyMeta("name", "name", "string", VersionMeta.Version101e, MoPropertyMeta.READ_WRITE, 0x100, None, None, r"""[\-\.:_a-zA-Z0-9]{0,16}""", [], []),
-        "priority": MoPropertyMeta("priority", "priority", "string", VersionMeta.Version101e, MoPropertyMeta.NAMING, 0x200, None, None, None, ["best-effort", "bronze", "fc", "gold", "platinum", "silver"], []),
-        "rn": MoPropertyMeta("rn", "rn", "string", VersionMeta.Version101e, MoPropertyMeta.READ_ONLY, 0x400, 0, 256, None, [], []),
+        "mtu": MoPropertyMeta("mtu", "mtu", "string", VersionMeta.Version101e, MoPropertyMeta.READ_WRITE, 0x80, None, None, None, ["fc", "normal"], ["1500-9216"]),
+        "multicast_optimize": MoPropertyMeta("multicast_optimize", "multicastOptimize", "string", VersionMeta.Version101e, MoPropertyMeta.READ_WRITE, 0x100, None, None, None, ["false", "no", "true", "yes"], []),
+        "name": MoPropertyMeta("name", "name", "string", VersionMeta.Version101e, MoPropertyMeta.READ_WRITE, 0x200, None, None, r"""[\-\.:_a-zA-Z0-9]{0,16}""", [], []),
+        "priority": MoPropertyMeta("priority", "priority", "string", VersionMeta.Version101e, MoPropertyMeta.NAMING, 0x400, None, None, None, ["best-effort", "bronze", "fc", "gold", "platinum", "silver"], []),
+        "rn": MoPropertyMeta("rn", "rn", "string", VersionMeta.Version101e, MoPropertyMeta.READ_ONLY, 0x800, 0, 256, None, [], []),
         "sacl": MoPropertyMeta("sacl", "sacl", "string", VersionMeta.Version302c, MoPropertyMeta.READ_ONLY, None, None, None, r"""((none|del|mod|addchild|cascade),){0,4}(none|del|mod|addchild|cascade){0,1}""", [], []),
-        "status": MoPropertyMeta("status", "status", "string", VersionMeta.Version101e, MoPropertyMeta.READ_WRITE, 0x800, None, None, r"""((removed|created|modified|deleted),){0,3}(removed|created|modified|deleted){0,1}""", [], []),
-        "weight": MoPropertyMeta("weight", "weight", "string", VersionMeta.Version101e, MoPropertyMeta.READ_WRITE, 0x1000, None, None, None, ["best-effort", "none"], ["0-10"]),
+        "status": MoPropertyMeta("status", "status", "string", VersionMeta.Version101e, MoPropertyMeta.READ_WRITE, 0x1000, None, None, r"""((removed|created|modified|deleted),){0,3}(removed|created|modified|deleted){0,1}""", [], []),
+        "weight": MoPropertyMeta("weight", "weight", "string", VersionMeta.Version101e, MoPropertyMeta.READ_WRITE, 0x2000, None, None, None, ["best-effort", "none"], ["0-10"]),
     }
 
     prop_map = {
@@ -65,6 +88,7 @@ class QosclassEthClassified(ManagedObject):
         "cos": "cos", 
         "dn": "dn", 
         "drop": "drop", 
+        "dscp": "dscp", 
         "fcCosConflict": "fc_cos_conflict", 
         "mtu": "mtu", 
         "multicastOptimize": "multicast_optimize", 
@@ -84,6 +108,7 @@ class QosclassEthClassified(ManagedObject):
         self.child_action = None
         self.cos = None
         self.drop = None
+        self.dscp = None
         self.fc_cos_conflict = None
         self.mtu = None
         self.multicast_optimize = None

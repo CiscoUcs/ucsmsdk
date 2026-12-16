@@ -13,6 +13,14 @@ class AaaPwdProfileConsts:
     ENABLE_PWDEXPIRY_TRUE = "true"
     ENABLE_PWDEXPIRY_YES = "yes"
     INT_ID_NONE = "none"
+    MIN_PWD_STRENGTH_HIGH = "high"
+    MIN_PWD_STRENGTH_LOW = "low"
+    MIN_PWD_STRENGTH_MEDIUM = "medium"
+    MIN_PWD_STRENGTH_VERY_HIGH = "very-high"
+    PASSWORD_TYPE_TYPE0 = "type0"
+    PASSWORD_TYPE_TYPE5 = "type5"
+    PASSWORD_TYPE_TYPE8_PBKDF2 = "type8-pbkdf2"
+    PASSWORD_TYPE_TYPE9_SCRYPT = "type9-scrypt"
     POLICY_OWNER_LOCAL = "local"
     POLICY_OWNER_PENDING_POLICY = "pending-policy"
     POLICY_OWNER_POLICY = "policy"
@@ -24,7 +32,7 @@ class AaaPwdProfile(ManagedObject):
     consts = AaaPwdProfileConsts()
     naming_props = set([])
 
-    mo_meta = MoMeta("AaaPwdProfile", "aaaPwdProfile", "pwd-profile", VersionMeta.Version201m, "InputOutput", 0x1ffff, [], ["aaa", "admin"], ['aaaUserEp'], [], ["Get", "Set"])
+    mo_meta = MoMeta("AaaPwdProfile", "aaaPwdProfile", "pwd-profile", VersionMeta.Version201m, "InputOutput", 0x7ffff, [], ["aaa", "admin"], ['aaaUserEp'], [], ["Get", "Set"])
 
     prop_meta = {
         "change_count": MoPropertyMeta("change_count", "changeCount", "byte", VersionMeta.Version201m, MoPropertyMeta.READ_WRITE, 0x2, None, None, None, [], ["0-10"]),
@@ -39,13 +47,15 @@ class AaaPwdProfile(ManagedObject):
         "history_count": MoPropertyMeta("history_count", "historyCount", "byte", VersionMeta.Version201m, MoPropertyMeta.READ_WRITE, 0x400, None, None, None, [], ["0-15"]),
         "int_id": MoPropertyMeta("int_id", "intId", "string", VersionMeta.Version201m, MoPropertyMeta.INTERNAL, None, None, None, None, ["none"], ["0-4294967295"]),
         "min_passphrase_len": MoPropertyMeta("min_passphrase_len", "minPassphraseLen", "byte", VersionMeta.Version311e, MoPropertyMeta.READ_WRITE, 0x800, None, None, None, [], ["6-80"]),
-        "name": MoPropertyMeta("name", "name", "string", VersionMeta.Version201m, MoPropertyMeta.CREATE_ONLY, 0x1000, None, None, r"""[\-\.:_a-zA-Z0-9]{0,16}""", [], []),
-        "no_change_interval": MoPropertyMeta("no_change_interval", "noChangeInterval", "ushort", VersionMeta.Version201m, MoPropertyMeta.READ_WRITE, 0x2000, None, None, None, [], ["1-745"]),
+        "min_pwd_strength": MoPropertyMeta("min_pwd_strength", "minPwdStrength", "string", VersionMeta.Version603a, MoPropertyMeta.READ_WRITE, 0x1000, None, None, None, ["high", "low", "medium", "very-high"], []),
+        "name": MoPropertyMeta("name", "name", "string", VersionMeta.Version201m, MoPropertyMeta.CREATE_ONLY, 0x2000, None, None, r"""[\-\.:_a-zA-Z0-9]{0,16}""", [], []),
+        "no_change_interval": MoPropertyMeta("no_change_interval", "noChangeInterval", "ushort", VersionMeta.Version201m, MoPropertyMeta.READ_WRITE, 0x4000, None, None, None, [], ["1-745"]),
+        "password_type": MoPropertyMeta("password_type", "passwordType", "string", VersionMeta.Version603a, MoPropertyMeta.READ_WRITE, 0x8000, None, None, None, ["type0", "type5", "type8-pbkdf2", "type9-scrypt"], []),
         "policy_level": MoPropertyMeta("policy_level", "policyLevel", "uint", VersionMeta.Version211a, MoPropertyMeta.READ_ONLY, None, None, None, None, [], []),
-        "policy_owner": MoPropertyMeta("policy_owner", "policyOwner", "string", VersionMeta.Version211a, MoPropertyMeta.READ_WRITE, 0x4000, None, None, None, ["local", "pending-policy", "policy"], []),
-        "rn": MoPropertyMeta("rn", "rn", "string", VersionMeta.Version201m, MoPropertyMeta.READ_ONLY, 0x8000, 0, 256, None, [], []),
+        "policy_owner": MoPropertyMeta("policy_owner", "policyOwner", "string", VersionMeta.Version211a, MoPropertyMeta.READ_WRITE, 0x10000, None, None, None, ["local", "pending-policy", "policy"], []),
+        "rn": MoPropertyMeta("rn", "rn", "string", VersionMeta.Version201m, MoPropertyMeta.READ_ONLY, 0x20000, 0, 256, None, [], []),
         "sacl": MoPropertyMeta("sacl", "sacl", "string", VersionMeta.Version302c, MoPropertyMeta.READ_ONLY, None, None, None, r"""((none|del|mod|addchild|cascade),){0,4}(none|del|mod|addchild|cascade){0,1}""", [], []),
-        "status": MoPropertyMeta("status", "status", "string", VersionMeta.Version201m, MoPropertyMeta.READ_WRITE, 0x10000, None, None, r"""((removed|created|modified|deleted),){0,3}(removed|created|modified|deleted){0,1}""", [], []),
+        "status": MoPropertyMeta("status", "status", "string", VersionMeta.Version201m, MoPropertyMeta.READ_WRITE, 0x40000, None, None, r"""((removed|created|modified|deleted),){0,3}(removed|created|modified|deleted){0,1}""", [], []),
     }
 
     prop_map = {
@@ -61,8 +71,10 @@ class AaaPwdProfile(ManagedObject):
         "historyCount": "history_count", 
         "intId": "int_id", 
         "minPassphraseLen": "min_passphrase_len", 
+        "minPwdStrength": "min_pwd_strength", 
         "name": "name", 
         "noChangeInterval": "no_change_interval", 
+        "passwordType": "password_type", 
         "policyLevel": "policy_level", 
         "policyOwner": "policy_owner", 
         "rn": "rn", 
@@ -83,8 +95,10 @@ class AaaPwdProfile(ManagedObject):
         self.history_count = None
         self.int_id = None
         self.min_passphrase_len = None
+        self.min_pwd_strength = None
         self.name = None
         self.no_change_interval = None
+        self.password_type = None
         self.policy_level = None
         self.policy_owner = None
         self.sacl = None

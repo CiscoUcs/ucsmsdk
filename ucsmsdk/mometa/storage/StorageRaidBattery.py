@@ -24,7 +24,11 @@ class StorageRaidBatteryConsts:
     BLOCK_SIZE_UNKNOWN = "unknown"
     CAPACITY_PERCENTAGE_EMPTY = "empty"
     CAPACITY_PERCENTAGE_FULL = "full"
+    CAPACITY_PERCENTAGE_INODE_HIGH_WATERMARK = "inode-high-watermark"
+    CAPACITY_PERCENTAGE_INODE_LOW_WATERMARK = "inode-low-watermark"
     CAPACITY_PERCENTAGE_NOT_APPLICABLE = "not-applicable"
+    CAPACITY_PERCENTAGE_WARNING_HIGH_WATERMARK = "warning-high-watermark"
+    CAPACITY_PERCENTAGE_WARNING_LOW_WATERMARK = "warning-low-watermark"
     CONNECTION_PROTOCOL_NVME = "NVME"
     CONNECTION_PROTOCOL_SAS = "SAS"
     CONNECTION_PROTOCOL_SATA = "SATA"
@@ -119,7 +123,7 @@ class StorageRaidBattery(ManagedObject):
         "battery_type": MoPropertyMeta("battery_type", "batteryType", "string", VersionMeta.Version212a, MoPropertyMeta.READ_WRITE, 0x2, None, None, None, ["battery", "supercap", "unknown"], []),
         "bbu_status": MoPropertyMeta("bbu_status", "bbuStatus", "string", VersionMeta.Version221b, MoPropertyMeta.READ_ONLY, None, None, None, None, ["failure-predicted", "learn-cycle-active", "learn-cycle-needed", "microcode-update-reqd", "no-flash-space", "not-present", "not-supported", "optimal", "premium-feature-reqd", "replacement-needed", "unknown"], []),
         "block_size": MoPropertyMeta("block_size", "blockSize", "string", VersionMeta.Version131c, MoPropertyMeta.READ_ONLY, None, None, None, None, ["512", "unknown"], ["0-4294967295"]),
-        "capacity_percentage": MoPropertyMeta("capacity_percentage", "capacityPercentage", "string", VersionMeta.Version212a, MoPropertyMeta.READ_WRITE, 0x4, None, None, None, ["empty", "full", "not-applicable"], ["0-101"]),
+        "capacity_percentage": MoPropertyMeta("capacity_percentage", "capacityPercentage", "string", VersionMeta.Version212a, MoPropertyMeta.READ_WRITE, 0x4, None, None, None, ["empty", "full", "inode-high-watermark", "inode-low-watermark", "not-applicable", "warning-high-watermark", "warning-low-watermark"], ["0-101"]),
         "child_action": MoPropertyMeta("child_action", "childAction", "string", VersionMeta.Version131c, MoPropertyMeta.INTERNAL, 0x8, None, None, r"""((deleteAll|ignore|deleteNonPresent),){0,2}(deleteAll|ignore|deleteNonPresent){0,1}""", [], []),
         "connection_protocol": MoPropertyMeta("connection_protocol", "connectionProtocol", "string", VersionMeta.Version131c, MoPropertyMeta.READ_ONLY, None, None, None, None, ["NVME", "SAS", "SATA", "unspecified"], []),
         "dn": MoPropertyMeta("dn", "dn", "string", VersionMeta.Version131c, MoPropertyMeta.READ_ONLY, 0x10, 0, 256, None, [], []),
