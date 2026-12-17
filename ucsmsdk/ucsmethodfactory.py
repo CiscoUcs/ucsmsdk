@@ -68,46 +68,11 @@ def aaa_get_auth_token_client(in_cookie):
     return xml_request
 
 
-def aaa_get_auth_token_internal(cookie, in_id, in_ipv4, in_locales, in_parent_sess, in_priv, in_remote, in_role_list, in_user):
-    """ Auto-generated UCS XML API Method. """
-    method = ExternalMethod("AaaGetAuthTokenInternal")
-    method.cookie = cookie
-    method.in_id = str(in_id)
-    method.in_ipv4 = in_ipv4
-    method.in_locales = in_locales
-    method.in_parent_sess = in_parent_sess
-    method.in_priv = in_priv
-    method.in_remote = in_remote
-    method.in_role_list = in_role_list
-    method.in_user = in_user
-
-    xml_request = method.to_xml(option=WriteXmlOption.DIRTY)
-    return xml_request
-
-
 def aaa_get_kvm_launch_url(in_cookie, in_ipv4):
     """ Auto-generated UCS XML API Method. """
     method = ExternalMethod("AaaGetKVMLaunchUrl")
     method.in_cookie = in_cookie
     method.in_ipv4 = in_ipv4
-
-    xml_request = method.to_xml(option=WriteXmlOption.DIRTY)
-    return xml_request
-
-
-def aaa_get_kvm_launch_url_internal(cookie, in_cimc_ipv4, in_ipv4, in_ipv6, in_locales, in_parent_sess, in_priv, in_remote, in_role_list, in_user):
-    """ Auto-generated UCS XML API Method. """
-    method = ExternalMethod("AaaGetKVMLaunchUrlInternal")
-    method.cookie = cookie
-    method.in_cimc_ipv4 = in_cimc_ipv4
-    method.in_ipv4 = in_ipv4
-    method.in_ipv6 = in_ipv6
-    method.in_locales = in_locales
-    method.in_parent_sess = in_parent_sess
-    method.in_priv = in_priv
-    method.in_remote = in_remote
-    method.in_role_list = in_role_list
-    method.in_user = in_user
 
     xml_request = method.to_xml(option=WriteXmlOption.DIRTY)
     return xml_request
@@ -119,25 +84,6 @@ def aaa_get_n_compute_auth_token_by_dn(cookie, in_cookie, in_dn, in_number_of):
     method.cookie = cookie
     method.in_dn = in_dn
     method.in_number_of = str(in_number_of)
-
-    xml_request = method.to_xml(option=WriteXmlOption.DIRTY)
-    return xml_request
-
-
-def aaa_get_n_compute_auth_token_internal_by_dn(cookie, in_dn, in_id, in_ipv4, in_locales, in_number_of, in_parent_sess, in_priv, in_remote, in_role_list, in_user):
-    """ Auto-generated UCS XML API Method. """
-    method = ExternalMethod("AaaGetNComputeAuthTokenInternalByDn")
-    method.cookie = cookie
-    method.in_dn = in_dn
-    method.in_id = str(in_id)
-    method.in_ipv4 = in_ipv4
-    method.in_locales = in_locales
-    method.in_number_of = str(in_number_of)
-    method.in_parent_sess = in_parent_sess
-    method.in_priv = in_priv
-    method.in_remote = in_remote
-    method.in_role_list = in_role_list
-    method.in_user = in_user
 
     xml_request = method.to_xml(option=WriteXmlOption.DIRTY)
     return xml_request
@@ -178,23 +124,6 @@ def aaa_refresh(in_cookie, in_name, in_password):
     method.in_cookie = in_cookie
     method.in_name = in_name
     method.in_password = in_password
-
-    xml_request = method.to_xml(option=WriteXmlOption.DIRTY)
-    return xml_request
-
-
-def aaa_setup_shell_access_internal(cookie, in_id, in_locales, in_parent_sess, in_priv, in_remote, in_role_list, in_ssh_key, in_user):
-    """ Auto-generated UCS XML API Method. """
-    method = ExternalMethod("AaaSetupShellAccessInternal")
-    method.cookie = cookie
-    method.in_id = str(in_id)
-    method.in_locales = in_locales
-    method.in_parent_sess = in_parent_sess
-    method.in_priv = in_priv
-    method.in_remote = in_remote
-    method.in_role_list = in_role_list
-    method.in_ssh_key = in_ssh_key
-    method.in_user = in_user
 
     xml_request = method.to_xml(option=WriteXmlOption.DIRTY)
     return xml_request

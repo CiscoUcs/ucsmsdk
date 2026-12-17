@@ -43,7 +43,7 @@ class SysdebugTechSupportCmdOpt(ManagedObject):
         "rack_server_id": MoPropertyMeta("rack_server_id", "rackServerId", "ushort", VersionMeta.Version141i, MoPropertyMeta.READ_WRITE, 0x2000, None, None, None, [], ["1-255"]),
         "rn": MoPropertyMeta("rn", "rn", "string", VersionMeta.Version141i, MoPropertyMeta.READ_ONLY, 0x4000, 0, 256, None, [], []),
         "sacl": MoPropertyMeta("sacl", "sacl", "string", VersionMeta.Version302c, MoPropertyMeta.READ_ONLY, None, None, None, r"""((none|del|mod|addchild|cascade),){0,4}(none|del|mod|addchild|cascade){0,1}""", [], []),
-        "server_id_list": MoPropertyMeta("server_id_list", "serverIdList", "string", VersionMeta.Version224b, MoPropertyMeta.READ_WRITE, 0x8000, 0, 510, None, [], []),
+        "server_id_list": MoPropertyMeta("server_id_list", "serverIdList", "string", VersionMeta.Version224b, MoPropertyMeta.READ_WRITE, 0x8000, None, None, r"""[0-9, -]*""", [], []),
         "status": MoPropertyMeta("status", "status", "string", VersionMeta.Version141i, MoPropertyMeta.READ_WRITE, 0x10000, None, None, r"""((removed|created|modified|deleted),){0,3}(removed|created|modified|deleted){0,1}""", [], []),
     }
 

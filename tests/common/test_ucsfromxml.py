@@ -95,3 +95,36 @@ class TestUCSFromXML(unittest.TestCase):
         self.assertEqual(response.out_configs.child[0].child[0].child[0].__class__.__name__, 'MemoryUnitEnvStatsHist')
         self.assertEqual(response.out_configs.child[0].child[0].child[0].child[0].__class__.__name__, 'MemoryUnitEnvStatsHist')
 
+    def test_compute_secure_boot_status_from_xml(self):
+        from ucsmsdk.mometa.compute.ComputeSecureBootStatus import (
+            ComputeSecureBootStatus,
+        )
+        from ucsmsdk.ucsxmlcodec import from_xml_str
+
+        parent_objects = (
+            ("computeBlade", "sys/chassis-1/blade-2"),
+            ("computeRackUnit", "sys/rack-unit-1"),
+            ("computeServerUnit", "sys/chassis-1/server-1"),
+        )
+        for parent_tag, parent_dn in parent_objects:
+            response = from_xml_str("""
+                <configResolveClass response="yes" classId="{tag}">
+                    <outConfigs>
+                        <{tag} dn="{dn}">
+                            <computeSecureBootStatus rn="secure-boot-status"
+                                health="ok" message="Secure boot enabled"
+                                fltAggr="0"/>
+                        </{tag}>
+                    </outConfigs>
+                </configResolveClass>
+            """.format(tag=parent_tag, dn=parent_dn))
+
+            parent, = response.out_configs.child
+            status, = parent.child
+            self.assertIsInstance(status, ComputeSecureBootStatus, parent_tag)
+            self.assertEqual(status.rn, "secure-boot-status")
+            self.assertEqual(status.dn, parent_dn + "/secure-boot-status")
+            self.assertEqual(status.health, "ok")
+            self.assertEqual(status.message, "Secure boot enabled")
+            self.assertEqual(status.flt_aggr, "0")
+

@@ -10,7 +10,11 @@ class StorageItemConsts:
     ALARM_TYPE_MINOR = "minor"
     INODE_USED_EMPTY = "empty"
     INODE_USED_FULL = "full"
+    INODE_USED_INODE_HIGH_WATERMARK = "inode-high-watermark"
+    INODE_USED_INODE_LOW_WATERMARK = "inode-low-watermark"
     INODE_USED_NOT_APPLICABLE = "not-applicable"
+    INODE_USED_WARNING_HIGH_WATERMARK = "warning-high-watermark"
+    INODE_USED_WARNING_LOW_WATERMARK = "warning-low-watermark"
     OPER_STATE_CLEAN = "clean"
     OPER_STATE_CLEAN_WITH_ERRORS = "clean-with-errors"
     OPER_STATE_MOUNTED = "mounted"
@@ -20,7 +24,11 @@ class StorageItemConsts:
     SIZE_NOTHING = "nothing"
     USED_EMPTY = "empty"
     USED_FULL = "full"
+    USED_INODE_HIGH_WATERMARK = "inode-high-watermark"
+    USED_INODE_LOW_WATERMARK = "inode-low-watermark"
     USED_NOT_APPLICABLE = "not-applicable"
+    USED_WARNING_HIGH_WATERMARK = "warning-high-watermark"
+    USED_WARNING_LOW_WATERMARK = "warning-low-watermark"
 
 
 class StorageItem(ManagedObject):
@@ -35,14 +43,14 @@ class StorageItem(ManagedObject):
         "alarm_type": MoPropertyMeta("alarm_type", "alarmType", "string", VersionMeta.Version312b, MoPropertyMeta.READ_ONLY, None, None, None, None, ["major", "minor"], []),
         "child_action": MoPropertyMeta("child_action", "childAction", "string", VersionMeta.Version101e, MoPropertyMeta.INTERNAL, 0x2, None, None, r"""((deleteAll|ignore|deleteNonPresent),){0,2}(deleteAll|ignore|deleteNonPresent){0,1}""", [], []),
         "dn": MoPropertyMeta("dn", "dn", "string", VersionMeta.Version101e, MoPropertyMeta.READ_ONLY, 0x4, 0, 256, None, [], []),
-        "inode_used": MoPropertyMeta("inode_used", "inodeUsed", "string", VersionMeta.Version602a, MoPropertyMeta.READ_ONLY, None, None, None, None, ["empty", "full", "not-applicable"], ["0-101"]),
+        "inode_used": MoPropertyMeta("inode_used", "inodeUsed", "string", VersionMeta.Version602a, MoPropertyMeta.READ_ONLY, None, None, None, None, ["empty", "full", "inode-high-watermark", "inode-low-watermark", "not-applicable", "warning-high-watermark", "warning-low-watermark"], ["0-101"]),
         "name": MoPropertyMeta("name", "name", "string", VersionMeta.Version101e, MoPropertyMeta.NAMING, 0x8, None, None, r"""[\-\.:_a-zA-Z0-9]{1,16}""", [], []),
         "oper_state": MoPropertyMeta("oper_state", "operState", "string", VersionMeta.Version212a, MoPropertyMeta.READ_ONLY, None, None, None, None, ["clean", "clean-with-errors", "mounted", "not-clean", "unknown", "unmounted"], []),
         "rn": MoPropertyMeta("rn", "rn", "string", VersionMeta.Version101e, MoPropertyMeta.READ_ONLY, 0x10, 0, 256, None, [], []),
         "sacl": MoPropertyMeta("sacl", "sacl", "string", VersionMeta.Version302c, MoPropertyMeta.READ_ONLY, None, None, None, r"""((none|del|mod|addchild|cascade),){0,4}(none|del|mod|addchild|cascade){0,1}""", [], []),
         "size": MoPropertyMeta("size", "size", "string", VersionMeta.Version101e, MoPropertyMeta.READ_ONLY, None, None, None, None, ["nothing"], ["0-18446744073709551615"]),
         "status": MoPropertyMeta("status", "status", "string", VersionMeta.Version101e, MoPropertyMeta.READ_WRITE, 0x20, None, None, r"""((removed|created|modified|deleted),){0,3}(removed|created|modified|deleted){0,1}""", [], []),
-        "used": MoPropertyMeta("used", "used", "string", VersionMeta.Version101e, MoPropertyMeta.READ_ONLY, None, None, None, None, ["empty", "full", "not-applicable"], ["0-101"]),
+        "used": MoPropertyMeta("used", "used", "string", VersionMeta.Version101e, MoPropertyMeta.READ_ONLY, None, None, None, None, ["empty", "full", "inode-high-watermark", "inode-low-watermark", "not-applicable", "warning-high-watermark", "warning-low-watermark"], ["0-101"]),
     }
 
     prop_map = {

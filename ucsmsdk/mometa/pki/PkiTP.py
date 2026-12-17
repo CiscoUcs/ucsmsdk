@@ -9,6 +9,8 @@ class PkiTPConsts:
     CERT_STATUS_CERT_CHAIN_TOO_LONG = "certChainTooLong"
     CERT_STATUS_EMPTY_CERT = "emptyCert"
     CERT_STATUS_EXPIRED = "expired"
+    CERT_STATUS_EXPIRING_WITHIN15_DAYS = "expiringWithin15Days"
+    CERT_STATUS_EXPIRING_WITHIN30_DAYS = "expiringWithin30Days"
     CERT_STATUS_FAILED_TO_VERIFY_WITH_PRIVATE_KEY = "failedToVerifyWithPrivateKey"
     CERT_STATUS_FAILED_TO_VERIFY_WITH_TP = "failedToVerifyWithTp"
     CERT_STATUS_NOT_YET_VALID = "notYetValid"
@@ -32,7 +34,8 @@ class PkiTP(ManagedObject):
 
     prop_meta = {
         "cert_chain": MoPropertyMeta("cert_chain", "certChain", "string", VersionMeta.Version101e, MoPropertyMeta.READ_WRITE, 0x2, None, None, None, [], []),
-        "cert_status": MoPropertyMeta("cert_status", "certStatus", "string", VersionMeta.Version203a, MoPropertyMeta.READ_ONLY, None, None, None, None, ["certChainTooLong", "emptyCert", "expired", "failedToVerifyWithPrivateKey", "failedToVerifyWithTp", "notYetValid", "revoked", "selfSignedCertificate", "unknown", "valid"], []),
+        "cert_expiry_date": MoPropertyMeta("cert_expiry_date", "certExpiryDate", "string", VersionMeta.Version603a, MoPropertyMeta.READ_ONLY, None, None, None, r"""([0-9]){4}-([0-9]){2}-([0-9]){2}T([0-9]){2}:([0-9]){2}:([0-9]){2}((\.([0-9]){3})){0,1}""", [], []),
+        "cert_status": MoPropertyMeta("cert_status", "certStatus", "string", VersionMeta.Version203a, MoPropertyMeta.READ_ONLY, None, None, None, None, ["certChainTooLong", "emptyCert", "expired", "expiringWithin15Days", "expiringWithin30Days", "failedToVerifyWithPrivateKey", "failedToVerifyWithTp", "notYetValid", "revoked", "selfSignedCertificate", "unknown", "valid"], []),
         "child_action": MoPropertyMeta("child_action", "childAction", "string", VersionMeta.Version101e, MoPropertyMeta.INTERNAL, 0x4, None, None, r"""((deleteAll|ignore|deleteNonPresent),){0,2}(deleteAll|ignore|deleteNonPresent){0,1}""", [], []),
         "descr": MoPropertyMeta("descr", "descr", "string", VersionMeta.Version101e, MoPropertyMeta.READ_WRITE, 0x8, None, None, r"""[ !#$%&\(\)\*\+,\-\./:;\?@\[\]_\{\|\}~a-zA-Z0-9]{0,256}""", [], []),
         "dn": MoPropertyMeta("dn", "dn", "string", VersionMeta.Version101e, MoPropertyMeta.READ_ONLY, 0x10, 0, 256, None, [], []),
@@ -49,6 +52,7 @@ class PkiTP(ManagedObject):
 
     prop_map = {
         "certChain": "cert_chain", 
+        "certExpiryDate": "cert_expiry_date", 
         "certStatus": "cert_status", 
         "childAction": "child_action", 
         "descr": "descr", 
@@ -68,6 +72,7 @@ class PkiTP(ManagedObject):
         self._dirty_mask = 0
         self.name = name
         self.cert_chain = None
+        self.cert_expiry_date = None
         self.cert_status = None
         self.child_action = None
         self.descr = None
