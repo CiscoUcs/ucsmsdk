@@ -9,6 +9,8 @@ class MgmtKmipConsts:
     CERT_STATUS_CERT_CHAIN_TOO_LONG = "certChainTooLong"
     CERT_STATUS_EMPTY_CERT = "emptyCert"
     CERT_STATUS_EXPIRED = "expired"
+    CERT_STATUS_EXPIRING_WITHIN15_DAYS = "expiringWithin15Days"
+    CERT_STATUS_EXPIRING_WITHIN30_DAYS = "expiringWithin30Days"
     CERT_STATUS_FAILED_TO_VERIFY_WITH_PRIVATE_KEY = "failedToVerifyWithPrivateKey"
     CERT_STATUS_FAILED_TO_VERIFY_WITH_TP = "failedToVerifyWithTp"
     CERT_STATUS_NOT_YET_VALID = "notYetValid"
@@ -29,7 +31,7 @@ class MgmtKmip(ManagedObject):
     prop_meta = {
         "ca_certificate": MoPropertyMeta("ca_certificate", "caCertificate", "string", VersionMeta.Version321d, MoPropertyMeta.READ_WRITE, 0x2, None, None, None, [], []),
         "cert_sign_request": MoPropertyMeta("cert_sign_request", "certSignRequest", "string", VersionMeta.Version321d, MoPropertyMeta.READ_ONLY, None, None, None, None, [], []),
-        "cert_status": MoPropertyMeta("cert_status", "certStatus", "string", VersionMeta.Version321d, MoPropertyMeta.READ_ONLY, None, None, None, None, ["certChainTooLong", "emptyCert", "expired", "failedToVerifyWithPrivateKey", "failedToVerifyWithTp", "notYetValid", "revoked", "selfSignedCertificate", "unknown", "valid"], []),
+        "cert_status": MoPropertyMeta("cert_status", "certStatus", "string", VersionMeta.Version321d, MoPropertyMeta.READ_ONLY, None, None, None, None, ["certChainTooLong", "emptyCert", "expired", "expiringWithin15Days", "expiringWithin30Days", "failedToVerifyWithPrivateKey", "failedToVerifyWithTp", "notYetValid", "revoked", "selfSignedCertificate", "unknown", "valid"], []),
         "certificate": MoPropertyMeta("certificate", "certificate", "string", VersionMeta.Version321d, MoPropertyMeta.READ_ONLY, None, None, None, None, [], []),
         "child_action": MoPropertyMeta("child_action", "childAction", "string", VersionMeta.Version321d, MoPropertyMeta.INTERNAL, 0x4, None, None, r"""((deleteAll|ignore|deleteNonPresent),){0,2}(deleteAll|ignore|deleteNonPresent){0,1}""", [], []),
         "dn": MoPropertyMeta("dn", "dn", "string", VersionMeta.Version321d, MoPropertyMeta.READ_ONLY, 0x8, 0, 256, None, [], []),

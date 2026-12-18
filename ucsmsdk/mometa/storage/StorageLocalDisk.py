@@ -62,6 +62,7 @@ class StorageLocalDiskConsts:
     DISK_STATE_PREDICTIVE_FAILURE = "predictive-failure"
     DISK_STATE_REBUILDING = "rebuilding"
     DISK_STATE_SELF_TEST_FAILED = "self-test-failed"
+    DISK_STATE_UNAVAILABLE_OFFLINE = "unavailable-offline"
     DISK_STATE_UNCONFIGURED_BAD = "unconfigured-bad"
     DISK_STATE_UNCONFIGURED_GOOD = "unconfigured-good"
     DISK_STATE_UNKNOWN = "unknown"
@@ -227,6 +228,10 @@ class StorageLocalDiskConsts:
     LC_AVAILABLE = "available"
     LC_DEALLOCATED = "deallocated"
     LC_REPURPOSED = "repurposed"
+    LIFE_LEFT_STATUS_CRITICAL = "Critical"
+    LIFE_LEFT_STATUS_GOOD = "Good"
+    LIFE_LEFT_STATUS_MODERATE = "Moderate"
+    LIFE_LEFT_STATUS_NA = "NA"
     LINK_SPEED_1_5_GBPS = "1-5-gbps"
     LINK_SPEED_12_GBPS = "12-gbps"
     LINK_SPEED_16_GTPS = "16-gtps"
@@ -352,7 +357,7 @@ class StorageLocalDisk(ManagedObject):
         "device_type": MoPropertyMeta("device_type", "deviceType", "string", VersionMeta.Version221b, MoPropertyMeta.READ_ONLY, None, None, None, None, ["HDD", "SSD", "unspecified"], []),
         "device_version": MoPropertyMeta("device_version", "deviceVersion", "string", VersionMeta.Version312b, MoPropertyMeta.READ_ONLY, None, 0, 510, None, [], []),
         "discovered_path": MoPropertyMeta("discovered_path", "discoveredPath", "string", VersionMeta.Version312b, MoPropertyMeta.READ_ONLY, None, None, None, None, ["default", "oob"], []),
-        "disk_state": MoPropertyMeta("disk_state", "diskState", "string", VersionMeta.Version221b, MoPropertyMeta.READ_ONLY, None, None, None, None, ["NA", "bad", "copyback", "dedicated-hot-spare", "disabled-for-removal", "failed", "foreign-configuration", "global-hot-spare", "good", "jbod", "locked-foreign-configuration", "offline", "online", "predictive-failure", "rebuilding", "self-test-failed", "unconfigured-bad", "unconfigured-good", "unknown", "zeroing"], []),
+        "disk_state": MoPropertyMeta("disk_state", "diskState", "string", VersionMeta.Version221b, MoPropertyMeta.READ_ONLY, None, None, None, None, ["NA", "bad", "copyback", "dedicated-hot-spare", "disabled-for-removal", "failed", "foreign-configuration", "global-hot-spare", "good", "jbod", "locked-foreign-configuration", "offline", "online", "predictive-failure", "rebuilding", "self-test-failed", "unavailable-offline", "unconfigured-bad", "unconfigured-good", "unknown", "zeroing"], []),
         "dn": MoPropertyMeta("dn", "dn", "string", VersionMeta.Version101e, MoPropertyMeta.READ_ONLY, 0x40, 0, 256, None, [], []),
         "drive_state": MoPropertyMeta("drive_state", "driveState", "string", VersionMeta.Version321d, MoPropertyMeta.READ_ONLY, None, None, None, r"""((defaultValue|none|securityCapable|securityEnabled|secured|locked|foreignSecured),){0,6}(defaultValue|none|securityCapable|securityEnabled|secured|locked|foreignSecured){0,1}""", [], []),
         "enc_association": MoPropertyMeta("enc_association", "encAssociation", "string", VersionMeta.Version312b, MoPropertyMeta.READ_ONLY, None, None, None, None, ["NA", "direct-attached", "expander-attached", "unknown"], []),
@@ -370,6 +375,7 @@ class StorageLocalDisk(ManagedObject):
         "fsm_try": MoPropertyMeta("fsm_try", "fsmTry", "byte", VersionMeta.Version312b, MoPropertyMeta.INTERNAL, None, None, None, None, [], []),
         "id": MoPropertyMeta("id", "id", "uint", VersionMeta.Version101e, MoPropertyMeta.NAMING, 0x80, None, None, None, [], []),
         "lc": MoPropertyMeta("lc", "lc", "string", VersionMeta.Version202m, MoPropertyMeta.READ_ONLY, None, None, None, None, ["allocated", "available", "deallocated", "repurposed"], []),
+        "life_left_status": MoPropertyMeta("life_left_status", "lifeLeftStatus", "string", VersionMeta.Version603a, MoPropertyMeta.READ_ONLY, None, None, None, None, ["Critical", "Good", "Moderate", "NA"], []),
         "link_speed": MoPropertyMeta("link_speed", "linkSpeed", "string", VersionMeta.Version221b, MoPropertyMeta.READ_ONLY, None, None, None, None, ["1-5-gbps", "12-gbps", "16-gtps", "2-5-gtps", "24-gbps", "3-gbps", "5-gtps", "6-gbps", "8-gtps", "NA", "disabled", "down", "host-power-off", "unknown", "unsupported-device"], []),
         "link_state": MoPropertyMeta("link_state", "linkState", "string", VersionMeta.Version312b, MoPropertyMeta.READ_ONLY, None, None, None, None, ["misconnect", "optimal", "sub-optimal", "unknown"], []),
         "link_state_reason": MoPropertyMeta("link_state_reason", "linkStateReason", "string", VersionMeta.Version312b, MoPropertyMeta.READ_ONLY, None, None, None, None, [], []),
@@ -425,6 +431,7 @@ class StorageLocalDisk(ManagedObject):
         "fsmTry": "fsm_try", 
         "id": "id", 
         "lc": "lc", 
+        "lifeLeftStatus": "life_left_status", 
         "linkSpeed": "link_speed", 
         "linkState": "link_state", 
         "linkStateReason": "link_state_reason", 
@@ -480,6 +487,7 @@ class StorageLocalDisk(ManagedObject):
         self.fsm_status = None
         self.fsm_try = None
         self.lc = None
+        self.life_left_status = None
         self.link_speed = None
         self.link_state = None
         self.link_state_reason = None
