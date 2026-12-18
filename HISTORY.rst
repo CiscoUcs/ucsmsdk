@@ -3,6 +3,10 @@
 History
 -------
 
+0.9.28 (2026-12-18)
+---------------------
+* Support for UCSM release 6.0(3a)
+
 0.9.27 (2026-08-10)
 ---------------------
 * Support for UCSM release 6.0(2d)
